@@ -269,8 +269,8 @@ SISTEMAS_OPERACIONAIS: dict = {
                     "Simule o escalonamento FCFS. Leia N e, na linha seguinte, os N tempos "
                     "de execução dos processos, na ordem de chegada (todos chegam no "
                     "instante 0). Mostre o tempo médio de espera com duas casas decimais, "
-                    "no formato `Espera media: X.XX`. A espera de um processo é a soma dos "
-                    "tempos dos que rodaram antes dele.",
+                    "no formato `Espera media: X.XX` (sem acento). A espera de um processo "
+                    "é a soma dos tempos dos que rodaram antes dele.",
                     "Vá acumulando o tempo: a espera de cada processo é o acumulado antes "
                     "dele. Divida a soma das esperas por N e formate com :.2f.",
                     [
@@ -537,7 +537,8 @@ ENGENHARIA_SOFTWARE: dict = {
                     6,
                     "Planeje as sprints restantes. Na primeira linha vem o total de pontos "
                     "que faltam no backlog; na segunda, os pontos entregues nas sprints "
-                    "passadas, separados por espaço. Mostre `Velocidade: X.X` (média, com "
+                    "passadas, separados por espaço (há ao menos uma, com pontos acima de "
+                    "zero). Mostre `Velocidade: X.X` (média, com "
                     "uma casa decimal) e `Sprints restantes: N`, com N sendo o menor número "
                     "inteiro de sprints necessário para entregar o backlog mantendo a "
                     "velocidade média.",
@@ -603,7 +604,7 @@ WEB: dict = {
                 ),
                 _escolha(
                     4,
-                    "Qual tag representa o título principal da página?",
+                    "Qual tag marca o título principal do conteúdo visível da página?",
                     ["<h1>", "<p>", "<title>", "<header>"],
                     "<h1>",
                 ),
@@ -619,7 +620,7 @@ WEB: dict = {
         {
             "ordem": 2,
             "titulo": "CSS: estilo e layout",
-            "descricao": "Cores, espaçamentos e posição: a aparência da página.",
+            "descricao": "Cores, regras, modelo de caixa e CSS externo: a aparência da página.",
             "atividades": [
                 _escolha(
                     1,
@@ -753,7 +754,7 @@ WEB: dict = {
                 ),
                 _ordenar(
                     3,
-                    "Ordene as classes de status, de 1xx a 5xx, pelo significado.",
+                    "Ordene as classes de status, de 2xx a 5xx, pelo significado.",
                     [
                         "4xx: erro do cliente",
                         "2xx: sucesso",
@@ -784,8 +785,9 @@ WEB: dict = {
                 _desafio(
                     6,
                     "Classifique códigos de status HTTP. Leia N e, em seguida, N linhas, "
-                    "cada uma com um código. Para cada um mostre `codigo classe`, em que a "
-                    "classe é: `Sucesso` (200 a 299), `Redirecionamento` (300 a 399), "
+                    "cada uma com um código. Para cada um mostre uma linha com o código, um "
+                    "espaço e a classe (por exemplo, `200 Sucesso`). A classe é: `Sucesso` "
+                    "(200 a 299), `Redirecionamento` (300 a 399), "
                     "`Erro do cliente` (400 a 499), `Erro do servidor` (500 a 599) ou "
                     "`Invalido` para qualquer outro valor.",
                     "Use comparações encadeadas, como 200 <= codigo <= 299, e deixe o "
@@ -1052,11 +1054,11 @@ RECURSAO: dict = {
                 ),
                 _desafio(
                     6,
-                    "Escreva duas funções recursivas. Leia um inteiro n (n >= 0) e mostre "
+                    "Escreva duas funções recursivas. Leia um inteiro n (0 <= n <= 20) e mostre "
                     "`Fatorial: x` com o fatorial de n e `Fibonacci: y` com o n-ésimo "
                     "número de Fibonacci, considerando fib(0) = 0 e fib(1) = 1.",
-                    "O caso base do fatorial é n == 0; o do Fibonacci é n < 2. Para n "
-                    "pequeno, a recursão simples basta.",
+                    "O caso base do fatorial é n == 0; o do Fibonacci é n < 2. Com n até "
+                    "20, a recursão simples basta.",
                     [
                         ("5\n", "Fatorial: 120\nFibonacci: 5", True),
                         ("0\n", "Fatorial: 1\nFibonacci: 0", False),

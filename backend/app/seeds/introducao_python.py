@@ -114,7 +114,7 @@ MODULOS: list[dict] = [
             {
                 "ordem": 1,
                 "tipo": TipoAtividade.terminal,
-                "enunciado": "No terminal do Windows, baixe a versão mais recente do Python",
+                "enunciado": "No terminal do Windows, instale o Python 3.14",
                 "dica": "Apresentado no vídeo, na parte de instalação",
                 "comando_esperado": "winget install Python.Python.3.14",
                 "saida_esperada": "Instalação concluída com êxito",
@@ -206,7 +206,7 @@ MODULOS: list[dict] = [
                 '___("Bem-vindo ao Algorise!")',
                 ["print"],
                 banco=["print", "input", "len"],
-                dica="O texto vai entre aspas, dentro dos parênteses.",
+                dica="É a função que mostra algo na tela.",
             ),
             _escolha(
                 3,
@@ -257,7 +257,7 @@ MODULOS: list[dict] = [
             ),
             _lacuna(
                 2,
-                "Complete para guardar o nome e a idade.",
+                "Complete para guardar o nome Ana e a idade 20.",
                 'nome ___ "Ana"\nidade = ___',
                 ["=", "20"],
                 banco=["=", "==", "20", '"20"'],
@@ -360,7 +360,7 @@ MODULOS: list[dict] = [
     {
         "ordem": 5,
         "titulo": "Operadores",
-        "descricao": "Contas, comparações e lógica com and, or e not.",
+        "descricao": "Contas, comparações e lógica com and.",
         "atividades": [
             _escolha(
                 1,
@@ -382,7 +382,7 @@ MODULOS: list[dict] = [
                 "Quanto vale 2 ** 3?",
                 ["6", "8", "9", "5"],
                 "8",
-                dica="** é a potência: 2 multiplicado por ele mesmo 3 vezes.",
+                dica="** é a potência: três números 2 multiplicados, 2 * 2 * 2.",
             ),
             _escolha(
                 4,
@@ -401,7 +401,7 @@ MODULOS: list[dict] = [
             _escolha(6, "Quanto vale 10 / 4?", ["2", "2.5", "3", "2.4"], "2.5"),
             _ordenar(
                 7,
-                "Ordene as linhas para calcular a média de duas notas.",
+                "Ordene as linhas para calcular a média de duas notas (primeiro n1, depois n2).",
                 ["print(media)", "n2 = 6", "media = (n1 + n2) / 2", "n1 = 8"],
                 ["n1 = 8", "n2 = 6", "media = (n1 + n2) / 2", "print(media)"],
             ),
@@ -482,7 +482,7 @@ MODULOS: list[dict] = [
     {
         "ordem": 7,
         "titulo": "Listas",
-        "descricao": "Guarde vários valores e percorra-os.",
+        "descricao": "Guarde vários valores e acesse-os pela posição.",
         "atividades": [
             _escolha(
                 1,
@@ -502,7 +502,7 @@ MODULOS: list[dict] = [
             _lacuna(
                 4,
                 "Complete para pegar o último item da lista.",
-                "ultimo = gastos[___]",
+                "gastos = [12.5, 30, 8]\nultimo = gastos[___]",
                 ["-1"],
                 banco=["-1", "0", "1"],
                 dica="Posições negativas contam de trás para frente.",
@@ -522,7 +522,7 @@ MODULOS: list[dict] = [
             _lacuna(
                 7,
                 "Complete para saber se uva está na lista de frutas.",
-                'tem_uva = "uva" ___ frutas',
+                'frutas = ["maçã", "uva"]\ntem_uva = "uva" ___ frutas',
                 ["in"],
                 banco=["in", "is", "=="],
             ),
@@ -535,9 +535,10 @@ MODULOS: list[dict] = [
         "atividades": [
             _escolha(
                 1,
-                "Quantas vezes o print roda em for i in range(3)?",
+                "Quantas vezes o print roda neste código?",
                 ["2", "3", "4", "Infinitas"],
                 "3",
+                codigo="for i in range(3):\n    print(i)",
             ),
             _ordenar(
                 2,
@@ -582,7 +583,9 @@ MODULOS: list[dict] = [
                 7,
                 "Explique a diferença entre for e while com um exemplo do dia a dia.",
                 "O for repete um número conhecido de vezes ou percorre uma lista; o while repete "
-                "enquanto uma condição for verdadeira, sem saber de antemão quantas vezes.",
+                "enquanto uma condição for verdadeira, sem saber de antemão quantas vezes. "
+                "Exemplo: o for serve para tocar as 10 músicas de uma playlist; o while, para "
+                "esperar no ponto enquanto o ônibus não chega.",
             ),
         ],
     },
@@ -613,7 +616,7 @@ MODULOS: list[dict] = [
             ),
             _escolha(
                 4,
-                "Como se chama o valor que a função recebe entre os parênteses?",
+                "Em def dobro(n):, como se chama o n?",
                 ["Parâmetro", "Retorno", "Variável global", "Laço"],
                 "Parâmetro",
             ),
@@ -653,7 +656,7 @@ MODULOS: list[dict] = [
             _lacuna(
                 2,
                 "Complete para ler o gasto digitado e guardá-lo na lista.",
-                'gasto = ___(input("Gasto de hoje: "))\ngastos.___(gasto)',
+                'gastos = []\ngasto = ___(input("Gasto de hoje: "))\ngastos.___(gasto)',
                 ["float", "append"],
                 banco=["float", "append", "print", "str"],
             ),

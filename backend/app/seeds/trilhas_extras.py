@@ -77,13 +77,13 @@ LOGICA: dict = {
                     [
                         "Servir o café",
                         "Ferver a água",
-                        "Colocar o pó no filtro",
-                        "Despejar a água no filtro",
+                        "Esperar o café coar",
+                        "Despejar a água fervida sobre o pó no filtro",
                     ],
                     [
                         "Ferver a água",
-                        "Colocar o pó no filtro",
-                        "Despejar a água no filtro",
+                        "Despejar a água fervida sobre o pó no filtro",
+                        "Esperar o café coar",
                         "Servir o café",
                     ],
                 ),
@@ -131,7 +131,8 @@ LOGICA: dict = {
                 ),
                 _ordenar(
                     3,
-                    "Ordene do tipo mais simples ao que guarda vários valores.",
+                    "Ordene do tipo com menos valores possíveis ao que guarda vários valores "
+                    "de uma vez.",
                     ["Lista", "Booleano", "Texto (string)"],
                     ["Booleano", "Texto (string)", "Lista"],
                     dica="O booleano só tem dois valores possíveis.",
@@ -320,7 +321,7 @@ ESTRUTURAS: dict = {
         {
             "ordem": 2,
             "titulo": "Pilhas",
-            "descricao": "O último a entrar é o primeiro a sair: desfazer, voltar, recursão.",
+            "descricao": "O último a entrar é o primeiro a sair: desfazer e voltar.",
             "atividades": [
                 _escolha(
                     1,
@@ -432,10 +433,11 @@ ESTRUTURAS: dict = {
                 _lacuna(
                     2,
                     "Complete a busca linear: devolve a posição do alvo ou -1.",
-                    "for i in range(len(lista)):\n"
-                    "    if lista[i] ___ alvo:\n"
-                    "        return i\n"
-                    "return -1",
+                    "def buscar(lista, alvo):\n"
+                    "    for i in range(len(lista)):\n"
+                    "        if lista[i] ___ alvo:\n"
+                    "            return i\n"
+                    "    return -1",
                     ["=="],
                     banco=["==", "=", "!="],
                 ),
@@ -443,15 +445,13 @@ ESTRUTURAS: dict = {
                     3,
                     "Ordene os passos da busca binária.",
                     [
-                        "Se o alvo for menor, continuar na metade da esquerda",
-                        "Olhar o elemento do meio",
                         "Repetir até achar ou a faixa ficar vazia",
-                        "Se for igual ao alvo, terminar",
+                        "Olhar o elemento do meio da faixa",
+                        "Se não for o alvo, descartar a metade onde ele não pode estar",
                     ],
                     [
-                        "Olhar o elemento do meio",
-                        "Se for igual ao alvo, terminar",
-                        "Se o alvo for menor, continuar na metade da esquerda",
+                        "Olhar o elemento do meio da faixa",
+                        "Se não for o alvo, descartar a metade onde ele não pode estar",
                         "Repetir até achar ou a faixa ficar vazia",
                     ],
                 ),
@@ -473,7 +473,8 @@ ESTRUTURAS: dict = {
                     6,
                     "Implemente a busca binária: a primeira linha traz números inteiros em "
                     "ordem crescente, separados por espaço, e a segunda o alvo. Mostre a "
-                    "posição do alvo (a primeira é 0), ou -1 se ele não estiver na lista.",
+                    "posição do alvo (a primeira é 0), ou -1 se ele não estiver na lista. A "
+                    "lista não tem valores repetidos.",
                     "Guarde o início e o fim da faixa e compare o alvo com o elemento do meio.",
                     [
                         ("1 3 5 7 9\n7\n", "3", True),
@@ -541,7 +542,8 @@ SQL: dict = {
         {
             "ordem": 2,
             "titulo": "SELECT e WHERE",
-            "descricao": "Busque as colunas que importam e filtre as linhas.",
+            "descricao": "Busque as colunas que importam e filtre as linhas. Nos exemplos, "
+            "a tabela alunos tem as colunas nome, periodo e nota.",
             "atividades": [
                 _escolha(
                     1,
@@ -622,7 +624,8 @@ SQL: dict = {
         {
             "ordem": 4,
             "titulo": "Juntando tabelas com JOIN",
-            "descricao": "Combine linhas de tabelas diferentes pela chave que as liga.",
+            "descricao": "Combine linhas de tabelas diferentes pela chave que as liga. Nos "
+            "exemplos, alunos tem nome e curso_id, e cursos tem id e nome.",
             "atividades": [
                 _escolha(
                     1,
@@ -673,12 +676,14 @@ SQL: dict = {
                     "Com o sqlite3 do Python, crie em memória a tabela alunos (nome, nota). "
                     "Leia um aluno por linha (nome e nota), até uma linha vazia, insira na "
                     "tabela e mostre, com um SELECT, os nomes com nota 7 ou mais, da maior "
-                    "nota para a menor.",
-                    "sqlite3.connect(':memory:') cria o banco; use WHERE nota >= 7 e "
-                    "ORDER BY nota DESC.",
+                    "nota para a menor. A nota pode ter casas decimais e não há notas "
+                    "repetidas.",
+                    "sqlite3.connect(':memory:') cria o banco; CREATE TABLE alunos (nome "
+                    "TEXT, nota REAL) cria a tabela e INSERT INTO alunos VALUES (?, ?) insere. "
+                    "Filtre com WHERE e ordene com ORDER BY; DESC ordena do maior para o menor.",
                     [
                         ("Ana 8\nBia 6\nCaio 9.5\n\n", "Caio\nAna", True),
-                        ("Duda 5\n\n", "", False),
+                        ("Ana 10\nBia 9\nCris 6\n\n", "Ana\nBia", False),
                         ("Eva 7\nFabi 7.5\n\n", "Fabi\nEva", False),
                     ],
                 ),
