@@ -475,7 +475,8 @@ MODULOS: list[dict] = [
                 7,
                 "Explique quando usar elif em vez de vários if seguidos.",
                 "O elif encadeia condições que se excluem: só a primeira verdadeira roda. "
-                "Com vários if seguidos, todas as condições são testadas e mais de uma pode rodar.",
+                "Com vários if seguidos, todas as condições são testadas e mais de uma pode rodar. "
+                "Use elif quando só uma das opções deve acontecer.",
             ),
         ],
     },
@@ -518,6 +519,7 @@ MODULOS: list[dict] = [
                 "Ordene para criar a lista, adicionar um gasto e mostrar o total.",
                 ["print(sum(gastos))", "gastos.append(20)", "gastos = [10, 5]"],
                 ["gastos = [10, 5]", "gastos.append(20)", "print(sum(gastos))"],
+                dica="A função sum() soma todos os itens de uma lista.",
             ),
             _lacuna(
                 7,
@@ -551,7 +553,7 @@ MODULOS: list[dict] = [
                 "Quais números range(1, 4) gera?",
                 ["1, 2, 3, 4", "1, 2, 3", "0, 1, 2, 3", "2, 3, 4"],
                 "1, 2, 3",
-                dica="O range para antes do último número.",
+                dica="O range começa no primeiro número e para antes do segundo, que não entra.",
             ),
             _lacuna(
                 4,
@@ -655,7 +657,7 @@ MODULOS: list[dict] = [
             ),
             _lacuna(
                 2,
-                "Complete para ler o gasto digitado e guardá-lo na lista.",
+                "Complete para ler o gasto digitado como número com centavos e guardá-lo na lista.",
                 'gastos = []\ngasto = ___(input("Gasto de hoje: "))\ngastos.___(gasto)',
                 ["float", "append"],
                 banco=["float", "append", "print", "str"],
@@ -697,8 +699,9 @@ MODULOS: list[dict] = [
             _aberta(
                 6,
                 "Descreva, passo a passo, o que o seu programa de planejamento vai fazer.",
-                "Criar uma lista vazia, pedir o gasto de cada dia, guardar cada um na lista, "
-                "somar o total e avisar se ele passou do orçamento.",
+                "Criar uma lista vazia, pedir o gasto de cada dia, guardar cada um na lista com "
+                "append, somar tudo com sum e mostrar o total. Se quiser, comparar o total com "
+                "um orçamento e avisar quando ele for ultrapassado.",
             ),
             {
                 "ordem": 7,

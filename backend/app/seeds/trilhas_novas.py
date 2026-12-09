@@ -190,7 +190,8 @@ GIT: dict = {
         {
             "ordem": 4,
             "titulo": "Repositórios remotos e colaboração",
-            "descricao": "Clone, push, pull e pull request: Git com o GitHub ou o GitLab.",
+            "descricao": "Clone, push, pull e pull request: Git com o GitHub ou o GitLab. "
+            "No fim, um desafio revisa a trilha.",
             "atividades": [
                 _escolha(
                     1,
@@ -468,12 +469,12 @@ POO: dict = {
                     [
                         "for animal in animais:\n    animal.falar()",
                         "animais = [Animal(), Cachorro()]",
-                        "class Cachorro(Animal): ...",
-                        "class Animal: ...",
+                        "class Cachorro(Animal):\n    def falar(self):\n        print('Au!')",
+                        "class Animal:\n    def falar(self):\n        print('...')",
                     ],
                     [
-                        "class Animal: ...",
-                        "class Cachorro(Animal): ...",
+                        "class Animal:\n    def falar(self):\n        print('...')",
+                        "class Cachorro(Animal):\n    def falar(self):\n        print('Au!')",
                         "animais = [Animal(), Cachorro()]",
                         "for animal in animais:\n    animal.falar()",
                     ],
@@ -675,7 +676,7 @@ DISCRETA: dict = {
             "ordem": 4,
             "titulo": "Contagem e combinatória",
             "descricao": "Permutações e combinações: de quantas formas dá para organizar "
-            "e escolher.",
+            "e escolher. No fim, um desafio revisa a trilha.",
             "atividades": [
                 _escolha(
                     1,
@@ -803,7 +804,8 @@ REDES: dict = {
                 ),
                 _ordenar(
                     3,
-                    "Ordene as classes de endereço pelo primeiro octeto, da menor faixa à maior.",
+                    "Ordene as classes de endereço pelo valor do primeiro octeto, do mais baixo "
+                    "ao mais alto.",
                     [
                         "Classe C (192 a 223)",
                         "Classe A (0 a 127)",
@@ -883,7 +885,7 @@ REDES: dict = {
         {
             "ordem": 4,
             "titulo": "DNS e HTTP",
-            "descricao": "Do nome do site à página na tela.",
+            "descricao": "Do nome do site à página na tela. No fim, um desafio revisa a trilha.",
             "atividades": [
                 _escolha(
                     1,
@@ -1105,7 +1107,8 @@ ORDENACAO: dict = {
                 ),
                 _aberta(
                     5,
-                    "Que vantagem e que desvantagem o Merge Sort tem em relação ao Insertion Sort?",
+                    "Que vantagem e que desvantagem o Merge Sort (O(n log n)) tem em relação ao "
+                    "Insertion Sort (O(n²))?",
                     "É muito mais rápido em listas grandes, O(n log n) contra O(n²), mas "
                     "usa memória extra para as listas auxiliares e é mais complexo de "
                     "implementar.",

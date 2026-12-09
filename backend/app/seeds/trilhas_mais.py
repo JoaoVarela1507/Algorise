@@ -501,7 +501,7 @@ ENGENHARIA_SOFTWARE: dict = {
                 ),
                 _ordenar(
                     3,
-                    "Ordene as cerimônias de uma sprint.",
+                    "Ordene as etapas de uma sprint, do começo ao fim.",
                     [
                         "Retrospectiva da sprint",
                         "Planejamento da sprint",
@@ -537,11 +537,11 @@ ENGENHARIA_SOFTWARE: dict = {
                     6,
                     "Planeje as sprints restantes. Na primeira linha vem o total de pontos "
                     "que faltam no backlog; na segunda, os pontos entregues nas sprints "
-                    "passadas, separados por espaço (há ao menos uma, com pontos acima de "
-                    "zero). Mostre `Velocidade: X.X` (média, com "
-                    "uma casa decimal) e `Sprints restantes: N`, com N sendo o menor número "
-                    "inteiro de sprints necessário para entregar o backlog mantendo a "
-                    "velocidade média.",
+                    "passadas, separados por espaço (há pelo menos uma sprint e a média é "
+                    "maior que zero). Mostre `Velocidade: X.X` (a média, com uma casa "
+                    "decimal) e `Sprints restantes: N`, com N sendo o menor número inteiro "
+                    "de sprints para entregar o backlog mantendo essa média (calcule N com a "
+                    "média exata, sem arredondar).",
                     "Calcule a média com sum/len e use math.ceil(backlog / media) para "
                     "arredondar para cima.",
                     [
@@ -1002,7 +1002,8 @@ RECURSAO: dict = {
         {
             "ordem": 4,
             "titulo": "Comprehensions e estilo funcional",
-            "descricao": "Transformar dados de forma curta, clara e sem efeitos colaterais.",
+            "descricao": "Transformar dados de forma curta, clara e sem efeitos colaterais. "
+            "No fim, um desafio revisa a recursão do começo da trilha.",
             "atividades": [
                 _escolha(
                     1,

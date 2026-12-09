@@ -66,7 +66,7 @@ LOGICA: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: um algoritmo precisa ter um ___ e um fim bem definidos.",
+                    "Complete a frase sobre algoritmos.",
                     "Todo algoritmo tem um ___ e um fim.",
                     ["início"],
                     banco=["início", "erro", "loop"],
@@ -131,11 +131,10 @@ LOGICA: dict = {
                 ),
                 _ordenar(
                     3,
-                    "Ordene do tipo com menos valores possíveis ao que guarda vários valores "
-                    "de uma vez.",
-                    ["Lista", "Booleano", "Texto (string)"],
-                    ["Booleano", "Texto (string)", "Lista"],
-                    dica="O booleano só tem dois valores possíveis.",
+                    "Ordene as linhas: guardar a idade 18, somar 1 a ela e mostrar o resultado.",
+                    ["mostrar(idade)", "idade = idade + 1", "idade = 18"],
+                    ["idade = 18", "idade = idade + 1", "mostrar(idade)"],
+                    dica="A variável precisa ter um valor antes de ser usada.",
                 ),
                 _escolha(
                     4,
@@ -212,7 +211,7 @@ LOGICA: dict = {
             "atividades": [
                 _escolha(
                     1,
-                    "Quantas vezes o laço 'para i de 1 até 5' executa?",
+                    "Quantas vezes executa o laço 'para i de 1 até 5', com o 5 incluído?",
                     ["5", "4", "6", "Infinitas"],
                     "5",
                 ),
@@ -259,7 +258,7 @@ LOGICA: dict = {
                 _desafio(
                     6,
                     "Faça uma contagem regressiva: leia um número N e mostre de N até 1, "
-                    'um por linha, e no fim "Fim!".',
+                    'um por linha, e no fim "Fim!". Se N for 0, mostre só "Fim!".',
                     "Use um laço que começa em N e diminui 1 a cada volta.",
                     [
                         ("3\n", "3\n2\n1\nFim!", True),
@@ -508,7 +507,8 @@ SQL: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: a coluna que identifica cada linha sem repetir é a chave ___.",
+                    "Complete a frase: a coluna que identifica cada linha, sem se repetir, é a "
+                    "chave de qual tipo?",
                     "A chave ___ não se repete.",
                     ["primária"],
                     banco=["primária", "estrangeira", "secundária"],
@@ -586,7 +586,8 @@ SQL: dict = {
         {
             "ordem": 3,
             "titulo": "Agregações e GROUP BY",
-            "descricao": "Conte, some e tire médias por grupo.",
+            "descricao": "Conte, some e tire médias por grupo. Nos exemplos, alunos tem "
+            "periodo, e matriculas tem curso e nota.",
             "atividades": [
                 _escolha(
                     1,
@@ -661,7 +662,8 @@ SQL: dict = {
                 ),
                 _escolha(
                     4,
-                    "Qual JOIN mantém os alunos mesmo sem curso cadastrado?",
+                    "Em FROM alunos ... JOIN cursos, qual JOIN mantém os alunos mesmo sem curso "
+                    "cadastrado?",
                     ["LEFT JOIN", "INNER JOIN", "CROSS JOIN", "Nenhum"],
                     "LEFT JOIN",
                 ),
@@ -675,8 +677,8 @@ SQL: dict = {
                     6,
                     "Com o sqlite3 do Python, crie em memória a tabela alunos (nome, nota). "
                     "Leia um aluno por linha (nome e nota), até uma linha vazia, insira na "
-                    "tabela e mostre, com um SELECT, os nomes com nota 7 ou mais, da maior "
-                    "nota para a menor. A nota pode ter casas decimais e não há notas "
+                    "tabela e mostre, com um SELECT, os nomes com nota 7 ou mais, um por linha, "
+                    "da maior nota para a menor. A nota pode ter casas decimais e não há notas "
                     "repetidas.",
                     "sqlite3.connect(':memory:') cria o banco; CREATE TABLE alunos (nome "
                     "TEXT, nota REAL) cria a tabela e INSERT INTO alunos VALUES (?, ?) insere. "
