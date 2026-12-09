@@ -21,7 +21,8 @@ GIT: dict = {
     "disciplina": "Engenharia de Software",
     "categoria": "Ferramentas",
     "periodo": 2,
-    "descricao": "Versione seu código, trabalhe em equipe com branches e resolva conflitos.",
+    "descricao": "Versione seu código, trabalhe em equipe com branches e entenda os "
+    "conflitos de merge.",
     "modulos": [
         {
             "ordem": 1,
@@ -189,7 +190,8 @@ GIT: dict = {
         {
             "ordem": 4,
             "titulo": "Repositórios remotos e colaboração",
-            "descricao": "Clone, push, pull e pull request: Git com o GitHub ou o GitLab.",
+            "descricao": "Clone, push, pull e pull request: Git com o GitHub ou o GitLab. "
+            "No fim, um desafio revisa a trilha.",
             "atividades": [
                 _escolha(
                     1,
@@ -466,14 +468,14 @@ POO: dict = {
                     "Ordene o código que usa polimorfismo para mostrar o som dos animais.",
                     [
                         "for animal in animais:\n    animal.falar()",
-                        "animais = [Cachorro(), Gato()]",
-                        "class Gato(Animal): ...",
-                        "class Cachorro(Animal): ...",
+                        "animais = [Animal(), Cachorro()]",
+                        "class Cachorro(Animal):\n    def falar(self):\n        print('Au!')",
+                        "class Animal:\n    def falar(self):\n        print('...')",
                     ],
                     [
-                        "class Cachorro(Animal): ...",
-                        "class Gato(Animal): ...",
-                        "animais = [Cachorro(), Gato()]",
+                        "class Animal:\n    def falar(self):\n        print('...')",
+                        "class Cachorro(Animal):\n    def falar(self):\n        print('Au!')",
+                        "animais = [Animal(), Cachorro()]",
                         "for animal in animais:\n    animal.falar()",
                     ],
                 ),
@@ -547,8 +549,8 @@ DISCRETA: dict = {
                 _ordenar(
                     3,
                     "Ordene os conjuntos do que tem menos ao que tem mais elementos.",
-                    ["{1, 2, 3, 4}", "{}", "{7, 8}", "{5}"],
-                    ["{}", "{5}", "{7, 8}", "{1, 2, 3, 4}"],
+                    ["{1, 2, 3, 4}", "∅ (vazio)", "{7, 8}", "{5}"],
+                    ["∅ (vazio)", "{5}", "{7, 8}", "{1, 2, 3, 4}"],
                 ),
                 _escolha(
                     4,
@@ -673,7 +675,8 @@ DISCRETA: dict = {
         {
             "ordem": 4,
             "titulo": "Contagem e combinatória",
-            "descricao": "Princípio multiplicativo, permutações e combinações.",
+            "descricao": "Permutações e combinações: de quantas formas dá para organizar "
+            "e escolher. No fim, um desafio revisa a trilha.",
             "atividades": [
                 _escolha(
                     1,
@@ -753,7 +756,7 @@ REDES: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: o modelo de referência com 7 camadas se chama ___.",
+                    "Complete com o nome do modelo de referência de 7 camadas.",
                     "Modelo ___ (7 camadas)",
                     ["OSI"],
                     banco=["OSI", "TCP", "HTTP"],
@@ -793,15 +796,16 @@ REDES: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: um endereço IPv4 é escrito em ___ números de 0 a 255 "
-                    "separados por pontos.",
+                    "Complete: quantos números de 0 a 255, separados por pontos, formam um "
+                    "endereço IPv4?",
                     "IPv4 = ___ octetos",
                     ["4"],
                     banco=["4", "6", "8"],
                 ),
                 _ordenar(
                     3,
-                    "Ordene as classes de endereço pelo primeiro octeto, da menor faixa à maior.",
+                    "Ordene as classes de endereço pelo valor do primeiro octeto, do mais baixo "
+                    "ao mais alto.",
                     [
                         "Classe C (192 a 223)",
                         "Classe A (0 a 127)",
@@ -847,7 +851,7 @@ REDES: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: a porta padrão do HTTPS é a ___.",
+                    "Complete com a porta padrão do HTTPS.",
                     "https://exemplo.com  ->  porta ___",
                     ["443"],
                     banco=["443", "80", "22"],
@@ -881,7 +885,7 @@ REDES: dict = {
         {
             "ordem": 4,
             "titulo": "DNS e HTTP",
-            "descricao": "Do nome do site à página na tela.",
+            "descricao": "Do nome do site à página na tela. No fim, um desafio revisa a trilha.",
             "atividades": [
                 _escolha(
                     1,
@@ -937,7 +941,8 @@ REDES: dict = {
                 _desafio(
                     6,
                     "Leia um endereço IPv4. Se não tiver 4 números inteiros entre 0 e 255 "
-                    "separados por ponto, mostre `Invalido`. Caso contrário, mostre a classe "
+                    "separados por ponto (sem espaços; um zero à esquerda, como 01, vale), "
+                    "mostre `Invalido`. Caso contrário, mostre a classe "
                     "pelo primeiro octeto: `Classe A` (0 a 127), `Classe B` (128 a 191), "
                     "`Classe C` (192 a 223), `Classe D` (224 a 239) ou `Classe E` (240 a 255).",
                     "Use split('.'), confira com isdigit() e int() e depois compare o "
@@ -979,7 +984,7 @@ ORDENACAO: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: percorrer uma lista de n itens uma vez tem custo O(___).",
+                    "Complete com o custo de percorrer uma lista de n itens uma vez.",
                     "for x in lista:\n    print(x)  # custo O(___)",
                     ["n"],
                     banco=["n", "1", "n²"],
@@ -1075,7 +1080,7 @@ ORDENACAO: dict = {
                 ),
                 _lacuna(
                     2,
-                    "Complete: o Merge Sort divide a lista ao ___ e ordena cada metade.",
+                    "Complete: onde o Merge Sort divide a lista antes de ordenar cada metade?",
                     "O Merge Sort divide a lista ao ___.",
                     ["meio"],
                     banco=["meio", "fim", "acaso"],
@@ -1102,7 +1107,8 @@ ORDENACAO: dict = {
                 ),
                 _aberta(
                     5,
-                    "Que vantagem e que desvantagem o Merge Sort tem em relação ao Insertion Sort?",
+                    "Que vantagem e que desvantagem o Merge Sort (O(n log n)) tem em relação ao "
+                    "Insertion Sort (O(n²))?",
                     "É muito mais rápido em listas grandes, O(n log n) contra O(n²), mas "
                     "usa memória extra para as listas auxiliares e é mais complexo de "
                     "implementar.",
@@ -1149,7 +1155,8 @@ ORDENACAO: dict = {
                 ),
                 _escolha(
                     4,
-                    "Qual o pior caso do Quicksort e quando ele acontece?",
+                    "O Quicksort escolhe um pivô e divide a lista entre os menores e os maiores "
+                    "que ele. Qual o pior caso e quando ele acontece?",
                     [
                         "O(n²), quando o pivô escolhido divide muito mal a lista",
                         "O(n), quando a lista já está ordenada",

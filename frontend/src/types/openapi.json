@@ -5442,7 +5442,7 @@
   "info": {
     "description": "API do Algorise. As rotas de negócio vivem sob `/api/v1`; `/health`, `/ready` e `/version` ficam fora do prefixo por serem de operação.",
     "title": "Algorise API",
-    "version": "0.24.0"
+    "version": "nao-versionado"
   },
   "openapi": "3.1.0",
   "paths": {
